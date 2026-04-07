@@ -1,0 +1,179 @@
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ─── Shimmer base ─────────────────────────────────────────── */
+.bone {
+  background: linear-gradient(
+    90deg,
+    var(--color-border) 25%,
+    var(--color-surface) 50%,
+    var(--color-border) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Layout ───────────────────────────────────────────────── */
+.container {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--container-padding);
+}
+
+/* ─── Breadcrumb ───────────────────────────────────────────── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.breadcrumbItem {
+  height: 12px;
+  width: 48px;
+}
+
+.breadcrumbItemLong {
+  height: 12px;
+  width: 140px;
+}
+
+.breadcrumbSep {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1;
+}
+
+/* ─── Main layout ──────────────────────────────────────────── */
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Image — 4/3 mobile, matches ProductDetail.module.css */
+.imageWrapper {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+}
+
+/* Info column */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Title — h1 at font-size-2xl, likely 2 lines */
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.titleLine1 {
+  height: 28px;
+  width: 90%;
+}
+
+.titleLine2 {
+  height: 28px;
+  width: 58%;
+}
+
+/* Rating stars */
+.stars {
+  height: 18px;
+  width: 96px;
+}
+
+/* Price — font-size-3xl */
+.price {
+  height: 36px;
+  width: 44%;
+}
+
+/* Buy row */
+.buyRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* Quantity control — 3 cells: btn + value + btn */
+.quantityControl {
+  height: 36px;
+  width: 112px;
+  border-radius: var(--radius-md);
+}
+
+/* Buy button */
+.buyBtn {
+  height: 44px;
+  width: 130px;
+  border-radius: var(--radius-md);
+}
+
+/* ─── Description ──────────────────────────────────────────── */
+.description {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.descTitle {
+  height: 22px;
+  width: 140px;
+  margin-bottom: var(--space-4);
+}
+
+.descLines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.descLine {
+  height: 14px;
+  width: 100%;
+}
+
+.descLineShort {
+  height: 14px;
+  width: 68%;
+}
+
+/* ─── Back link ────────────────────────────────────────────── */
+.backLink {
+  display: block;
+  height: 16px;
+  width: 80px;
+  margin-top: var(--space-8);
+}
+
+/* ─── Responsive ───────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-10);
+  }
+
+  .imageWrapper {
+    flex: 0 0 40%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .info {
+    flex: 1;
+  }
+}

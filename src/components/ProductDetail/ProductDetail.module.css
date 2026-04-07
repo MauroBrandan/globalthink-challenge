@@ -1,0 +1,204 @@
+.breadcrumb {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin-bottom: var(--space-6);
+	flex-wrap: wrap;
+}
+
+.breadcrumbLink {
+	font-size: var(--font-size-sm);
+	color: var(--color-text-secondary);
+	transition: color var(--transition-fast);
+}
+
+.breadcrumbLink:hover {
+	color: var(--color-primary);
+}
+
+.breadcrumbSep {
+	font-size: var(--font-size-sm);
+	color: var(--color-text-muted);
+}
+
+.breadcrumbCurrent {
+	font-size: var(--font-size-sm);
+	color: var(--color-text);
+	font-weight: var(--font-weight-medium);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 200px;
+}
+
+.buyRow {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+	flex-wrap: wrap;
+}
+
+.quantityControl {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+}
+
+.qtyBtn {
+	width: 36px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--color-surface);
+	border: none;
+	font-size: var(--font-size-lg);
+	color: var(--color-text);
+	cursor: pointer;
+	transition: background-color var(--transition-fast);
+	line-height: 1;
+}
+
+.qtyBtn:hover:not(:disabled) {
+	background-color: var(--color-background);
+}
+
+.qtyBtn:disabled {
+	color: var(--color-text-muted);
+	cursor: not-allowed;
+}
+
+.qtyValue {
+	min-width: 40px;
+	text-align: center;
+	font-size: var(--font-size-base);
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-text);
+	border-left: 1px solid var(--color-border);
+	border-right: 1px solid var(--color-border);
+	padding: 0 var(--space-2);
+	line-height: 36px;
+}
+
+.container {
+	max-width: var(--max-content-width);
+	margin: 0 auto;
+	padding: var(--space-6) var(--container-padding);
+}
+
+.layout {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+.imageWrapper {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	background-color: var(--color-surface);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	border: 1px solid var(--color-border);
+}
+
+.image {
+	object-fit: contain;
+}
+
+.info {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.title {
+	font-size: var(--font-size-2xl);
+	font-weight: var(--font-weight-bold);
+	color: var(--color-text);
+	line-height: var(--line-height-tight);
+}
+
+.price {
+	font-size: var(--font-size-3xl);
+	font-weight: var(--font-weight-bold);
+	color: var(--color-text);
+}
+
+.buyBtn {
+	align-self: flex-start;
+	padding: var(--space-3) var(--space-8);
+	background-color: var(--color-primary);
+	color: #fff;
+	border: none;
+	border-radius: var(--radius-pill);
+	font-size: var(--font-size-md);
+	font-weight: var(--font-weight-semibold);
+	font-family: var(--font-family);
+	letter-spacing: 0.04em;
+	cursor: pointer;
+	transition:
+		background-color var(--transition-fast),
+		box-shadow var(--transition-fast),
+		transform var(--transition-fast);
+}
+
+.buyBtn:hover {
+	background-color: var(--color-primary-hover);
+	box-shadow: 0 4px 16px rgba(255, 97, 56, 0.35);
+	transform: translateY(-1px);
+}
+
+.buyBtn:active {
+	transform: translateY(0);
+}
+
+.description {
+	padding-top: var(--space-6);
+	border-top: 1px solid var(--color-border);
+}
+
+.descTitle {
+	font-size: var(--font-size-xl);
+	font-weight: var(--font-weight-semibold);
+	margin-bottom: var(--space-4);
+}
+
+.descText {
+	font-size: var(--font-size-md);
+	color: var(--color-text-secondary);
+	line-height: var(--line-height-relaxed);
+}
+
+.backLink {
+	display: inline-block;
+	margin-bottom: var(--space-8);
+	color: var(--color-primary);
+	font-size: var(--font-size-base);
+	font-weight: var(--font-weight-medium);
+	transition: color var(--transition-fast);
+}
+
+.backLink:hover {
+	color: var(--color-primary-hover);
+}
+
+@media (min-width: 768px) {
+	.layout {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: var(--space-10);
+	}
+
+	.imageWrapper {
+		flex: 0 0 40%;
+		aspect-ratio: 1 / 1;
+	}
+
+	.info {
+		flex: 1;
+	}
+}
