@@ -4,6 +4,8 @@ import type { Product, CartItem } from '@/types'
 
 interface CartStore {
   items: CartItem[]
+  hasHydrated: boolean
+  setHasHydrated: (value: boolean) => void
   addItem: (product: Product, qty?: number) => void
   removeItem: (productId: number) => void
   updateQuantity: (productId: number, quantity: number) => void
@@ -14,6 +16,9 @@ export const useCartStore = create<CartStore>()(
   persist(
     (set) => ({
       items: [],
+      hasHydrated: false,
+
+      setHasHydrated: (value) => set({ hasHydrated: value }),
 
       addItem: (product, qty = 1) =>
         set((state) => {
@@ -47,13 +52,15 @@ export const useCartStore = create<CartStore>()(
     {
       name: 'globalthink-cart',
       storage: createJSONStorage(() => localStorage),
-      // Skip the synchronous hydration that would otherwise read localStorage
-      // at store-creation time. We trigger rehydration manually from a client
-      // component after React has hydrated — this way the server HTML and the
-      // first client render agree (both see the initial empty state), avoiding
-      // hydration mismatches.
+      // skipHydration prevents persist from reading localStorage at
+      // store-creation time. Combined with the hasHydrated flag below,
+      // this guarantees the server HTML and the first client render
+      // always agree, regardless of when StoreHydrator's effect fires.
       skipHydration: true,
       partialize: (state) => ({ items: state.items }),
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true)
+      },
     }
   )
 )

@@ -37,13 +37,17 @@ Los estilos están encapsulados por componente con CSS Modules. Sin runtime cost
 
 `Set` no es serializable a JSON de forma directa, lo que complica la persistencia (localStorage, Zustand devtools). Un array de números es serializable nativamente y las operaciones de include/filter son suficientes para la escala del proyecto.
 
-### Persistencia con `zustand/middleware/persist` + `skipHydration`
+### Persistencia con `zustand/middleware/persist` + `hasHydrated` flag
 
 Tanto el carrito como los favoritos persisten en `localStorage` usando el middleware `persist` de Zustand. Refrescar la página o volver al día siguiente no pierde el estado del usuario.
 
-El detalle no obvio: con Next.js App Router, aplicar `persist` directamente provoca un **hydration mismatch**. Zustand lee `localStorage` de forma síncrona al crear el store, así que el primer render del cliente difiere del HTML renderizado en el servidor (que no tiene acceso a `localStorage`). React reporta un warning y, en algunos casos, descarta el HTML del servidor.
+El detalle no obvio: con Next.js App Router, aplicar `persist` directamente provoca un **hydration mismatch**. El servidor renderiza HTML sin acceso a `localStorage`, mientras que el cliente arranca con el estado ya rehidratado. React detecta la diferencia, escupe un warning rojo y descarta el HTML del servidor.
 
-La solución es `skipHydration: true` + un componente cliente (`StoreHydrator`) montado en el root del layout que dispara `rehydrate()` dentro de un `useEffect`. Así el primer render del cliente coincide con el del servidor (ambos ven el estado inicial), y los valores persistidos se aplican recién después de que React terminó de hidratar. Sin warnings, sin perder datos.
+La primera intuición es `skipHydration: true` + un componente cliente que dispara `rehydrate()` desde un `useEffect`. Funciona en condiciones controladas, pero es **frágil**: depende del orden exacto en que React procesa los effects durante la hidratación, y ese orden puede romperse con commits progresivos, microtasks del thenable interno de zustand, o quirks del bundler.
+
+La solución robusta es expandir cada store con un flag `hasHydrated: boolean` que arranca en `false` y solo pasa a `true` desde el callback `onRehydrateStorage` — es decir, **después** de que persist confirmó que el merge desde storage terminó. Los componentes consumidores leen ese flag y, mientras esté `false`, ignoran el state real del store (favoritos siempre vacíos, carrito en cero). De esta forma el server y el primer render del cliente coinciden por construcción, sin importar cuándo o en qué orden corren los effects. Cuando el rehydrate finaliza, el store actualiza `hasHydrated` y los datos en la misma operación atómica, así que el re-render ve un estado consistente sin parpadeos intermedios.
+
+`partialize` excluye `hasHydrated` de lo que se serializa: es un flag de runtime, no data del usuario, y debe arrancar en `false` en cada carga.
 
 ### `ImageWithFallback` wrapper
 

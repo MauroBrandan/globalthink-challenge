@@ -9,9 +9,16 @@ interface FavoriteButtonProps {
 }
 
 export default function FavoriteButton({ productId }: FavoriteButtonProps) {
-  const isFavorite = useFavoritesStore((s) => s.isFavorite(productId))
+  const hasHydrated = useFavoritesStore((s) => s.hasHydrated)
+  const isFavoriteFromStore = useFavoritesStore((s) => s.isFavorite(productId))
   const toggleFavorite = useFavoritesStore((s) => s.toggleFavorite)
   const [animating, setAnimating] = useState(false)
+
+  // Force "not favorite" until persist has finished rehydrating. This makes
+  // the first client render match the SSR output (which has no localStorage)
+  // and prevents hydration mismatches when persisted favorites differ from
+  // the JSON's `fav: true` defaults.
+  const isFavorite = hasHydrated && isFavoriteFromStore
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault()

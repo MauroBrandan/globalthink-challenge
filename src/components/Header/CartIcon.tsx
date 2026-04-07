@@ -7,7 +7,11 @@ import styles from './CartIcon.module.css'
 
 export default function CartIcon() {
   const [isPopupOpen, setIsPopupOpen] = useState(false)
-  const count = useCartStore(getUniqueCount)
+  const hasHydrated = useCartStore((s) => s.hasHydrated)
+  const rawCount = useCartStore(getUniqueCount)
+  // Same hydration gate as FavoriteButton: render zero until persist has
+  // finished, so SSR (no localStorage) and the first client render agree.
+  const count = hasHydrated ? rawCount : 0
 
   const handleClose = () => setIsPopupOpen(false)
 
