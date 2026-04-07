@@ -57,7 +57,8 @@ export default function CartPopup({ isOpen, onClose }: CartPopupProps) {
     // Close the dialog first — it lives in the top layer, so the Toast
     // (rendered in the normal DOM) would be hidden behind it otherwise.
     dialogRef.current?.close()
-    showToast('Demo — checkout no implementado')
+    showToast(`¡Gracias por tu compra! Tu pedido ha sido recibido y está siendo procesado.`)
+    clearCart()
   }
 
   return (
