@@ -37,6 +37,14 @@ Los estilos están encapsulados por componente con CSS Modules. Sin runtime cost
 
 `Set` no es serializable a JSON de forma directa, lo que complica la persistencia (localStorage, Zustand devtools). Un array de números es serializable nativamente y las operaciones de include/filter son suficientes para la escala del proyecto.
 
+### Persistencia con `zustand/middleware/persist` + `skipHydration`
+
+Tanto el carrito como los favoritos persisten en `localStorage` usando el middleware `persist` de Zustand. Refrescar la página o volver al día siguiente no pierde el estado del usuario.
+
+El detalle no obvio: con Next.js App Router, aplicar `persist` directamente provoca un **hydration mismatch**. Zustand lee `localStorage` de forma síncrona al crear el store, así que el primer render del cliente difiere del HTML renderizado en el servidor (que no tiene acceso a `localStorage`). React reporta un warning y, en algunos casos, descarta el HTML del servidor.
+
+La solución es `skipHydration: true` + un componente cliente (`StoreHydrator`) montado en el root del layout que dispara `rehydrate()` dentro de un `useEffect`. Así el primer render del cliente coincide con el del servidor (ambos ven el estado inicial), y los valores persistidos se aplican recién después de que React terminó de hidratar. Sin warnings, sin perder datos.
+
 ### `ImageWithFallback` wrapper
 
 Next.js `<Image>` no expone un `onError` limpio para manejar URLs rotas de terceros. El wrapper `ImageWithFallback` encapsula el estado local del `src` y cambia al fallback SVG ante cualquier error de carga, sin afectar el resto del árbol.

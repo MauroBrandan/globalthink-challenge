@@ -3,6 +3,7 @@ import { Montserrat } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header/Header'
 import Toast from '@/components/Toast/Toast'
+import StoreHydrator from '@/components/StoreHydrator'
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         `}} />
       </head>
       <body>
+        <StoreHydrator />
         <Header />
         <main>{children}</main>
         <Toast />
