@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Montserrat } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header/Header'
+import Footer from '@/components/Footer/Footer'
 import Toast from '@/components/Toast/Toast'
 import StoreHydrator from '@/components/StoreHydrator'
 
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StoreHydrator />
         <Header />
         <main>{children}</main>
+        <Footer />
         <Toast />
       </body>
     </html>
