@@ -1,0 +1,162 @@
+:root {
+  /* ── Paleta GlobalThink ── */
+  --color-primary: #ff6138;
+  --color-primary-hover: #e54e28;
+  --color-primary-light: rgba(255, 97, 56, 0.1);
+  --color-secondary: #4e9b4e;
+  --color-secondary-hover: #3d7a3d;
+
+  /* Superficies / fondos */
+  --color-background: #f4f4f6;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f0f3;
+
+  /* Texto */
+  --color-text: #1f2123;
+  --color-text-secondary: #4b4f58;
+  --color-text-muted: #8a8d96;
+
+  /* Bordes */
+  --color-border: #e2e3e7;
+  --color-border-focus: #ff6138;
+
+  /* Estados */
+  --color-error: #e53935;
+  --color-success: #4e9b4e;
+  --color-favorite: #e53935;
+  --color-star: #f5a623;
+
+  /* UI */
+  --color-overlay: rgba(0, 0, 0, 0.45);
+  --color-badge-bg: #ff6138;
+  --color-badge-text: #ffffff;
+
+  /* ── Tipografía ── */
+  --font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.625rem;
+  --font-size-sm: 0.75rem;
+  --font-size-base: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.2;
+  --line-height-base: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ── Espaciado ── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ── Border radius ── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+  --radius-full: 9999px;
+
+  /* ── Sombras ── */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.07);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.14);
+  --shadow-popup: 0 16px 40px rgba(0, 0, 0, 0.18);
+  --shadow-card-hover: 0 8px 24px rgba(255, 97, 56, 0.12);
+
+  /* ── Transiciones ── */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+
+  /* ── Layout ── */
+  --header-height: 64px;
+  --max-content-width: 1440px;
+  --container-padding: var(--space-4);
+}
+
+/* ─────────────────────────────────────────
+   Dark mode — paleta GlobalThink oscura
+───────────────────────────────────────── */
+[data-theme="dark"] {
+  --color-background: #111315;
+  --color-surface: #1f2123;
+  --color-surface-2: #26292c;
+
+  --color-text: #f0f0f2;
+  --color-text-secondary: #9a9ba5;
+  --color-text-muted: #5a5c63;
+
+  --color-border: #2c2e33;
+  --color-border-focus: #ff6138;
+
+  --color-overlay: rgba(0, 0, 0, 0.65);
+  --color-primary-light: rgba(255, 97, 56, 0.15);
+
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.55);
+  --shadow-popup: 0 16px 40px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover: 0 8px 24px rgba(255, 97, 56, 0.18);
+}
+
+/* ─────────────────────────────────────────
+   Reset / base
+───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  height: 100%;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100%;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--container-padding);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
