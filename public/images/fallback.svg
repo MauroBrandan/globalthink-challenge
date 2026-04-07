@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <rect width="200" height="200" fill="#f0f0f0"/>
+  <rect x="60" y="55" width="80" height="65" rx="4" fill="none" stroke="#cccccc" stroke-width="2"/>
+  <circle cx="82" cy="76" r="8" fill="none" stroke="#cccccc" stroke-width="2"/>
+  <path d="M60 105 L85 82 L105 100 L125 80 L140 100 L140 120 L60 120Z" fill="#cccccc"/>
+  <text x="100" y="150" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="#999999">Sin imagen</text>
+</svg>
