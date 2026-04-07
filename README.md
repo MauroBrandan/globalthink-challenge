@@ -8,6 +8,7 @@ Tienda de electrónicos con listado de productos, búsqueda en tiempo real, favo
 - **TypeScript** (strict mode)
 - **Zustand** — gestión de estado global (carrito y favoritos)
 - **CSS Modules** — estilos encapsulados por componente
+- **Vitest** + **Testing Library** — tests unitarios y de componente
 - **pnpm** — gestor de paquetes
 
 ## Cómo levantar el proyecto
@@ -18,6 +19,23 @@ pnpm dev
 ```
 
 La app estará disponible en [http://localhost:3000](http://localhost:3000).
+
+## Testing
+
+```bash
+pnpm test       # modo watch
+pnpm test:run   # corrida única (CI)
+```
+
+El setup usa **Vitest** + **@testing-library/react** + **happy-dom**. Vitest comparte la pipeline de Vite, así que los mismos paths del `tsconfig` (`@/*`) y los CSS Modules funcionan sin configuración extra. `happy-dom` es más liviano que `jsdom` y suficiente para componentes que no dependen de APIs raras del browser.
+
+La cobertura inicial apunta al **corazón de la lógica de negocio** y a un test de componente real para validar que el setup soporta render con React 19:
+
+- `cartStore.test.ts` — `addItem` (nuevo), `addItem` (incrementa existente), `removeItem`, y los selectores `getUniqueCount` / `getTotalPrice`
+- `favoritesStore.test.ts` — `toggleFavorite` agrega y luego remueve
+- `Rating.test.tsx` — el componente expone el rating con `aria-label` accesible (`role="img"`)
+
+Los tests de los stores resetean estado en `beforeEach` con `useStore.setState(...)` para evitar fugas entre tests, y `setup.ts` corre `cleanup()` después de cada test para desmontar el árbol de React.
 
 ## Decisiones técnicas
 
