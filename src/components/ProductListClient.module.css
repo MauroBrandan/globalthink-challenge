@@ -6,3 +6,10 @@
 	flex-wrap: wrap;
 	margin-bottom: var(--space-4);
 }
+
+.toolbarRight {
+	display: flex;
+	align-items: flex-end;
+	gap: var(--space-3);
+	flex-wrap: wrap;
+}
