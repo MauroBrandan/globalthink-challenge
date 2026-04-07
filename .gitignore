@@ -1,0 +1,10 @@
+node_modules
+.next
+*.tsbuildinfo
+
+# Local tooling / SDD workspace state
+.atl/
+.claude/
+
+# Brand reference (not part of the deliverable)
+Global Think Technology.html
