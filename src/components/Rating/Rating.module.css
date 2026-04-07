@@ -1,0 +1,31 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star {
+  width: 16px;
+  height: 16px;
+}
+
+.starOutline {
+  fill: none;
+  stroke: var(--color-star);
+  stroke-width: 1.5;
+}
+
+.starFill {
+  fill: var(--color-star);
+}
+
+.value {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
