@@ -4,6 +4,8 @@ E-commerce de productos electrónicos construido con **Next.js 16**, **React 19*
 
 **🚀 Deploy**: https://globalthink-challenge.vercel.app/
 
+![Demo de la app](./public/web.gif)
+
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19**
